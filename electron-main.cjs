@@ -2,15 +2,30 @@ const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
 function createWindow() {
-  const mainWindow = new BrowserWindow({
+  const win = new BrowserWindow({
     width: 1440,
     height: 900,
-    webPreferences: { nodeIntegration: false, contextIsolation: true },
+    minWidth: 1100,
+    minHeight: 700,
     autoHideMenuBar: true,
-    title: 'GA Studio v3 - COCESKI'
+    backgroundColor: '#0a0a0c',
+    title: 'COCESKI GA STUDIO',
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+      webSecurity: false,
+      allowRunningInsecureContent: true
+    }
   });
-  mainWindow.loadURL('http://localhost:3000');
+  win.loadFile(path.join(__dirname, 'index.html'));
 }
 
 app.whenReady().then(createWindow);
-app.on('window-all-closed', () => { if (process.platform !== 'win32') app.quit(); });
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});
+
+app.on('activate', () => {
+  if (BrowserWindow.getAllWindows().length === 0) createWindow();
+});
