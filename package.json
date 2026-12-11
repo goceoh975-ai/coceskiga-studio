@@ -13,17 +13,22 @@
   "build": {
     "appId": "com.coceski.gastudio",
     "productName": "COCESKI GA STUDIO",
-    "directories": { "output": "dist-electron" },
+    "directories": {
+      "output": "dist-electron"
+    },
     "files": [
       "index.html",
       "electron.js",
       "package.json"
     ],
-    "win": { "target": "nsis" },
+    "win": {
+      "target": "nsis"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
       "shortcutName": "COCESKI GA STUDIO"
     }
   }
