@@ -28,7 +28,6 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
       "shortcutName": "COCESKI GA STUDIO"
     }
   }
